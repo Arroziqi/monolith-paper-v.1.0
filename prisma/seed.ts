@@ -1,5 +1,6 @@
 import { AttendanceStatus, PrismaClient } from '@prisma/client';
 import { hashPassword } from '../src/common/provider/hash';
+import { generateToken } from '../src/common/provider/generateToken';
 
 const prisma = new PrismaClient();
 
@@ -13,6 +14,7 @@ async function main() {
       username: 'superadmin',
       email: 'superadmin@example.com',
       password: password,
+      token: '79a84b90-d3d1-4469-9527-91bf6457b10a',
       createdAt: now,
       updatedAt: now,
       updatedBy: 1,
