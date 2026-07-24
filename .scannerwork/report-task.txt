@@ -1,6 +1,6 @@
-projectKey=tahsin-monolith
+projectKey=monolith_paper_rev_1
 serverUrl=http://localhost:9000
 serverVersion=25.4.0.105899
-dashboardUrl=http://localhost:9000/dashboard?id=tahsin-monolith
-ceTaskId=1b4cbea0-9d3b-4d9f-bcd5-99c864836edc
-ceTaskUrl=http://localhost:9000/api/ce/task?id=1b4cbea0-9d3b-4d9f-bcd5-99c864836edc
+dashboardUrl=http://localhost:9000/dashboard?id=monolith_paper_rev_1
+ceTaskId=c13ce249-4734-49be-ae38-db180546f5db
+ceTaskUrl=http://localhost:9000/api/ce/task?id=c13ce249-4734-49be-ae38-db180546f5db
