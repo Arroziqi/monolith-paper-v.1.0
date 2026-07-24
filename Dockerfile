@@ -12,9 +12,13 @@ RUN npx prisma generate
 
 COPY src/ ./src/
 
-COPY docker-entrypoint.sh /usr/local/bin/
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh
-
 EXPOSE 3000
-ENTRYPOINT ["docker-entrypoint.sh"]
-CMD ["npx", "ts-node", "src/index.ts"]
+CMD sh -c '\
+  echo "Waiting for PostgreSQL...";\
+  until pg_isready -h postgres -p 5432 -U postgres; do sleep 1; done;\
+  echo "PostgreSQL ready";\
+  echo "Running migrations...";\
+  npx prisma db push;\
+  echo "Migrations done";\
+  exec npx ts-node src/index.ts\
+'

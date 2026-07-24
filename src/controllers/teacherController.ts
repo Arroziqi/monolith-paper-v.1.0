@@ -48,8 +48,8 @@ export class TeacherController {
     next: NextFunction,
   ): Promise<void> {
     try {
-      const teacherId: number = Number(req.params.teacherId);
-      const response: TeacherResponse = await TeacherService.get(teacherId);
+      const id: number = Number(req.params.id);
+      const response: TeacherResponse = await TeacherService.get(id);
       res.status(200).json({ data: response });
     } catch (e) {
       next(e);
