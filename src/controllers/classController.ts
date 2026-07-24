@@ -14,9 +14,13 @@ export class ClassController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: CreateClassRequest = req.body as CreateClassRequest;
       const response: ClassResponse = await ClassService.create(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -31,9 +35,13 @@ export class ClassController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: UpdateClassRequest = req.body as UpdateClassRequest;
       const response: ClassResponse = await ClassService.update(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -75,8 +83,12 @@ export class ClassController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const id: number = Number(req.params.id);
-      const response: ClassResponse = await ClassService.delete(req.admin!, id);
+      const response: ClassResponse = await ClassService.delete(admin, id);
       res.status(200).json({ data: response });
     } catch (e) {
       next(e);

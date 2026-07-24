@@ -14,9 +14,13 @@ export class BillController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: CreateBillRequest = req.body as CreateBillRequest;
       const response: BillResponse = await BillService.create(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -31,9 +35,13 @@ export class BillController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: UpdateBillRequest = req.body as UpdateBillRequest;
       const response: BillResponse = await BillService.update(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -75,8 +83,12 @@ export class BillController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const id: number = Number(req.params.id);
-      const response: BillResponse = await BillService.delete(req.admin!, id);
+      const response: BillResponse = await BillService.delete(admin, id);
       res.status(200).json({ data: response });
     } catch (e) {
       next(e);

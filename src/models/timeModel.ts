@@ -25,8 +25,8 @@ export function toTimeResponse(time: Time): TimeResponse {
 
   return {
     id: time.id,
-    startTime: startTime,
-    endTime: endTime,
+    startTime,
+    endTime,
     createdBy: time.createdBy,
   };
 }

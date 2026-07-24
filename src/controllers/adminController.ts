@@ -14,9 +14,13 @@ export class AdminController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: CreateAdminRequest = req.body as CreateAdminRequest;
       const response: AdminResponse = await AdminService.create(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -31,9 +35,13 @@ export class AdminController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: UpdateAdminRequest = req.body as UpdateAdminRequest;
       const response: AdminResponse = await AdminService.update(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -75,8 +83,12 @@ export class AdminController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const id: number = Number(req.params.id);
-      const response: AdminResponse = await AdminService.delete(req.admin!, id);
+      const response: AdminResponse = await AdminService.delete(admin, id);
       res.status(200).json({ data: response });
     } catch (e) {
       next(e);

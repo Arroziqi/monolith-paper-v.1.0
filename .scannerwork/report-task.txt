@@ -2,5 +2,5 @@ projectKey=monolith_paper_rev_1
 serverUrl=http://localhost:9000
 serverVersion=25.4.0.105899
 dashboardUrl=http://localhost:9000/dashboard?id=monolith_paper_rev_1
-ceTaskId=c13ce249-4734-49be-ae38-db180546f5db
-ceTaskUrl=http://localhost:9000/api/ce/task?id=c13ce249-4734-49be-ae38-db180546f5db
+ceTaskId=5d9eff99-d3a7-49e4-962e-4a181fc68897
+ceTaskUrl=http://localhost:9000/api/ce/task?id=5d9eff99-d3a7-49e4-962e-4a181fc68897

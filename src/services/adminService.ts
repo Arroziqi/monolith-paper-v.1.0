@@ -44,12 +44,6 @@ export class AdminService {
       req,
     );
 
-    const existingData = await dbClient.admin.findFirst({
-      where: {
-        id: validRequest.id,
-      },
-    });
-
     const result = await dbClient.admin.update({
       where: {
         id: validRequest.id,

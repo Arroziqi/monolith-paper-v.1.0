@@ -14,10 +14,14 @@ export class AttendanceController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: CreateAttendanceRequest =
         req.body as CreateAttendanceRequest;
       const response: AttendanceResponse = await AttendanceService.create(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -32,10 +36,14 @@ export class AttendanceController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: UpdateAttendanceRequest =
         req.body as UpdateAttendanceRequest;
       const response: AttendanceResponse = await AttendanceService.update(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -77,8 +85,12 @@ export class AttendanceController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const id: number = Number(req.params.id);
-      const response: AttendanceResponse = await AttendanceService.delete(req.admin!, id);
+      const response: AttendanceResponse = await AttendanceService.delete(admin, id);
       res.status(200).json({ data: response });
     } catch (e) {
       next(e);

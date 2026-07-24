@@ -12,7 +12,7 @@ export const authMiddleware = async (
   if (token) {
     const user = await dbClient.user.findFirst({
       where: {
-        token: token,
+        token,
       },
     });
 

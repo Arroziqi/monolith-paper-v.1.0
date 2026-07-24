@@ -14,10 +14,14 @@ export class ClassPriceController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: CreateClassPriceRequest =
         req.body as CreateClassPriceRequest;
       const response: ClassPriceResponse = await ClassPriceService.create(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -32,10 +36,14 @@ export class ClassPriceController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: UpdateClassPriceRequest =
         req.body as UpdateClassPriceRequest;
       const response: ClassPriceResponse = await ClassPriceService.update(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -77,8 +85,12 @@ export class ClassPriceController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const id: number = Number(req.params.id);
-      const response: ClassPriceResponse = await ClassPriceService.delete(req.admin!, id);
+      const response: ClassPriceResponse = await ClassPriceService.delete(admin, id);
       res.status(200).json({ data: response });
     } catch (e) {
       next(e);

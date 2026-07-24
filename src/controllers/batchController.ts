@@ -14,9 +14,13 @@ export class BatchController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: CreateBatchRequest = req.body as CreateBatchRequest;
       const response: BatchResponse = await BatchService.create(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -31,9 +35,13 @@ export class BatchController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: UpdateBatchRequest = req.body as UpdateBatchRequest;
       const response: BatchResponse = await BatchService.update(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -75,8 +83,12 @@ export class BatchController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const id: number = Number(req.params.id);
-      const response: BatchResponse = await BatchService.delete(req.admin!, id);
+      const response: BatchResponse = await BatchService.delete(admin, id);
       res.status(200).json({ data: response });
     } catch (e) {
       next(e);

@@ -14,10 +14,14 @@ export class ComponentController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: CreateComponentRequest =
         req.body as CreateComponentRequest;
       const response: ComponentResponse = await ComponentService.create(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -32,10 +36,14 @@ export class ComponentController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: UpdateComponentRequest =
         req.body as UpdateComponentRequest;
       const response: ComponentResponse = await ComponentService.update(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -77,8 +85,12 @@ export class ComponentController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const id: number = Number(req.params.id);
-      const response: ComponentResponse = await ComponentService.delete(req.admin!, id);
+      const response: ComponentResponse = await ComponentService.delete(admin, id);
       res.status(200).json({ data: response });
     } catch (e) {
       next(e);

@@ -14,10 +14,14 @@ export class BankAccountController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: CreateBankAccountRequest =
         req.body as CreateBankAccountRequest;
       const response: BankAccountResponse = await BankAccountService.create(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -32,10 +36,14 @@ export class BankAccountController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const request: UpdateBankAccountRequest =
         req.body as UpdateBankAccountRequest;
       const response: BankAccountResponse = await BankAccountService.update(
-        req.admin!,
+        admin,
         request,
       );
       res.status(200).json({ data: response });
@@ -77,8 +85,12 @@ export class BankAccountController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const admin = req.admin;
+      if (!admin) {
+        throw new Error('Unauthorized');
+      }
       const id: number = Number(req.params.id);
-      const response: BankAccountResponse = await BankAccountService.delete(req.admin!, id);
+      const response: BankAccountResponse = await BankAccountService.delete(admin, id);
       res.status(200).json({ data: response });
     } catch (e) {
       next(e);
