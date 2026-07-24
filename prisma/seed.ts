@@ -59,7 +59,7 @@ async function main() {
     data: [
       {
         noAdmin: '1001',
-        name: 'Admin Utama',
+        fullName: 'Admin Utama',
         userId: adminUser.id,
         createdAt: now,
         updatedAt: now,
@@ -67,7 +67,7 @@ async function main() {
       },
       {
         noAdmin: '1002',
-        name: 'Super Admin',
+        fullName: 'Super Admin',
         userId: superAdmin.id,
         createdAt: now,
         updatedAt: now,
