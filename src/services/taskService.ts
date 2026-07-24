@@ -68,4 +68,17 @@ export class TaskService {
 
     return data.map((item: Task): TaskResponse => toTaskResponse(item));
   }
+
+  static async delete(admin: Admin, id: number): Promise<TaskResponse> {
+    const existingData = await dbClient.task.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.task.delete({
+      where: { id },
+    });
+    return toTaskResponse(data);
+  }
 }

@@ -81,4 +81,20 @@ export class BankAccountService {
       (item: BankAccount): BankAccountResponse => toBankAccountResponse(item),
     );
   }
+
+  static async delete(
+    admin: Admin,
+    id: number,
+  ): Promise<BankAccountResponse> {
+    const existingData = await dbClient.bankAccount.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.bankAccount.delete({
+      where: { id },
+    });
+    return toBankAccountResponse(data);
+  }
 }

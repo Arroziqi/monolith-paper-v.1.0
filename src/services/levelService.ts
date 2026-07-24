@@ -78,4 +78,17 @@ export class LevelService {
 
     return data.map((item: Level): LevelResponse => toLevelResponse(item));
   }
+
+  static async delete(admin: Admin, id: number): Promise<LevelResponse> {
+    const existingData = await dbClient.level.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.level.delete({
+      where: { id },
+    });
+    return toLevelResponse(data);
+  }
 }

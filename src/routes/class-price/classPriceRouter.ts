@@ -8,3 +8,6 @@ classPriceRouter.post('/api/classPrice/create', ClassPriceController.create);
 classPriceRouter.patch('/api/classPrice/update', ClassPriceController.update);
 classPriceRouter.get('/api/classPrice/get/:id', ClassPriceController.get);
 classPriceRouter.get('/api/classPrice/getAll', ClassPriceController.getAll);
+classPriceRouter.delete('/api/classPrice/delete/:id', ClassPriceController.delete);
+
+

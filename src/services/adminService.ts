@@ -72,4 +72,17 @@ export class AdminService {
 
     return data.map((item: Admin): AdminResponse => toAdminResponse(item));
   }
+
+  static async delete(admin: Admin, id: number): Promise<AdminResponse> {
+    const existingData = await dbClient.admin.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.admin.delete({
+      where: { id },
+    });
+    return toAdminResponse(data);
+  }
 }

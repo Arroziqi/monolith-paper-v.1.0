@@ -74,4 +74,20 @@ export class StudentService {
       (item: Student): StudentResponse => toStudentResponse(item),
     );
   }
+
+  static async delete(
+    admin: Admin,
+    id: number,
+  ): Promise<StudentResponse> {
+    const existingData = await dbClient.student.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.student.delete({
+      where: { id },
+    });
+    return toStudentResponse(data);
+  }
 }

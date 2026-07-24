@@ -11,6 +11,7 @@ export class UserSchemaValidation {
     password: z.string().min(2).max(100),
   });
   static readonly UPDATE: ZodType = z.object({
+    id: z.number(),
     username: z.string().min(2).max(100),
     password: z.string().min(2).max(100),
   });

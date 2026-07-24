@@ -105,4 +105,20 @@ export class ScheduleService {
       (item: Schedule): ScheduleResponse => toScheduleResponse(item),
     );
   }
+
+  static async delete(
+    admin: Admin,
+    id: number,
+  ): Promise<ScheduleResponse> {
+    const existingData = await dbClient.schedule.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.schedule.delete({
+      where: { id },
+    });
+    return toScheduleResponse(data);
+  }
 }

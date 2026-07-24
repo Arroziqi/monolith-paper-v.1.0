@@ -79,4 +79,17 @@ export class ClassService {
 
     return data.map((item: Class): ClassResponse => toClassResponse(item));
   }
+
+  static async delete(admin: Admin, id: number): Promise<ClassResponse> {
+    const existingData = await dbClient.class.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.class.delete({
+      where: { id },
+    });
+    return toClassResponse(data);
+  }
 }

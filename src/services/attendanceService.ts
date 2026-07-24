@@ -100,4 +100,20 @@ export class AttendanceService {
       (item: Attendance): AttendanceResponse => toAttendanceResponse(item),
     );
   }
+
+  static async delete(
+    admin: Admin,
+    id: number,
+  ): Promise<AttendanceResponse> {
+    const existingData = await dbClient.attendance.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.attendance.delete({
+      where: { id },
+    });
+    return toAttendanceResponse(data);
+  }
 }

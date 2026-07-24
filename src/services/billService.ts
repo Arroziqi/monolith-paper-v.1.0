@@ -101,4 +101,17 @@ export class BillService {
 
     return data.map((item: Bill): BillResponse => toBillResponse(item));
   }
+
+  static async delete(admin: Admin, id: number): Promise<BillResponse> {
+    const existingData = await dbClient.bill.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.bill.delete({
+      where: { id },
+    });
+    return toBillResponse(data);
+  }
 }

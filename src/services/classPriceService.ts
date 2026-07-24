@@ -81,4 +81,20 @@ export class ClassPriceService {
       (item: ClassPrice): ClassPriceResponse => toClassPriceResponse(item),
     );
   }
+
+  static async delete(
+    admin: Admin,
+    id: number,
+  ): Promise<ClassPriceResponse> {
+    const existingData = await dbClient.classPrice.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.classPrice.delete({
+      where: { id },
+    });
+    return toClassPriceResponse(data);
+  }
 }

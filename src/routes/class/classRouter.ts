@@ -8,3 +8,6 @@ classRouter.post('/api/class/create', ClassController.create);
 classRouter.patch('/api/class/update', ClassController.update);
 classRouter.get('/api/class/get/:id', ClassController.get);
 classRouter.get('/api/class/getAll', ClassController.getAll);
+classRouter.delete('/api/class/delete/:id', ClassController.delete);
+
+

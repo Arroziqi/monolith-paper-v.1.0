@@ -31,7 +31,15 @@ export class TeacherService {
     }
 
     const data = await dbClient.teacher.create({
-      data: { ...validRequest, createdBy: admin.id },
+      data: {
+        name: validRequest.fullName,
+        nip: validRequest.nip,
+        accountNumber: validRequest.accountNumber,
+        accountName: validRequest.accountName,
+        bankName: validRequest.bankName,
+        userId: validRequest.userId,
+        createdBy: admin.id,
+      },
     });
 
     return toTeacherResponse(data);
@@ -60,7 +68,14 @@ export class TeacherService {
       where: {
         id: validRequest.id,
       },
-      data: { ...validRequest, updatedBy: admin.id },
+      data: {
+        ...(validRequest.fullName && { name: validRequest.fullName }),
+        ...(validRequest.nip && { nip: validRequest.nip }),
+        ...(validRequest.accountNumber && { accountNumber: validRequest.accountNumber }),
+        ...(validRequest.accountName && { accountName: validRequest.accountName }),
+        ...(validRequest.bankName && { bankName: validRequest.bankName }),
+        updatedBy: admin.id,
+      },
     });
 
     return toTeacherResponse(result);
@@ -79,5 +94,21 @@ export class TeacherService {
     return data.map(
       (item: Teacher): TeacherResponse => toTeacherResponse(item),
     );
+  }
+
+  static async delete(
+    admin: Admin,
+    id: number,
+  ): Promise<TeacherResponse> {
+    const existingData = await dbClient.teacher.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.teacher.delete({
+      where: { id },
+    });
+    return toTeacherResponse(data);
   }
 }

@@ -78,4 +78,17 @@ export class DayService {
 
     return data.map((item: Day): DayResponse => toDayResponse(item));
   }
+
+  static async delete(admin: Admin, id: number): Promise<DayResponse> {
+    const existingData = await dbClient.day.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.day.delete({
+      where: { id },
+    });
+    return toDayResponse(data);
+  }
 }

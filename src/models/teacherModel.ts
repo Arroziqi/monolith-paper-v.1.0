@@ -2,7 +2,7 @@ import { Teacher } from '@prisma/client';
 
 export type TeacherResponse = {
   id: number;
-  name: string;
+  fullName: string;
   nip: string;
   accountNumber?: string | null;
   accountName?: string | null;
@@ -12,7 +12,7 @@ export type TeacherResponse = {
 };
 
 export type CreateTeacherRequest = {
-  name: string;
+  fullName: string;
   nip: string;
   accountNumber?: string;
   accountName?: string;
@@ -22,8 +22,8 @@ export type CreateTeacherRequest = {
 
 export type UpdateTeacherRequest = {
   id: number;
-  name: string;
-  nip: string;
+  fullName?: string;
+  nip?: string;
   accountNumber?: string;
   accountName?: string;
   bankName?: string;
@@ -32,7 +32,7 @@ export type UpdateTeacherRequest = {
 export function toTeacherResponse(teacher: Teacher): TeacherResponse {
   return {
     id: teacher.id,
-    name: teacher.name,
+    fullName: teacher.name,
     nip: teacher.nip,
     accountNumber: teacher.accountNumber,
     accountName: teacher.accountName,

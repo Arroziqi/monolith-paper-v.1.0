@@ -5,10 +5,10 @@ export class StudentSchemaValidation {
     fullName: z.string(),
     motivation: z.string(),
     userId: z.number(),
-    levelId: z.number(),
+    levelId: z.number().optional(),
     classId: z.number(),
     enrollmentId: z.number(),
-    studentStatusId: z.number(),
+    studentStatusId: z.number().optional(),
   });
   static readonly UPDATE: ZodType = z.object({
     id: z.number(),

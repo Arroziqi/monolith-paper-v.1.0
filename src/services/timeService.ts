@@ -102,4 +102,17 @@ export class TimeService {
 
     return data.map((item: Time): TimeResponse => toTimeResponse(item));
   }
+
+  static async delete(admin: Admin, id: number): Promise<TimeResponse> {
+    const existingData = await dbClient.time.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.time.delete({
+      where: { id },
+    });
+    return toTimeResponse(data);
+  }
 }

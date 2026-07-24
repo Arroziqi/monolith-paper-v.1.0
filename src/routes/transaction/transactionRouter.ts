@@ -11,3 +11,6 @@ transactionRouter.patch(
 );
 transactionRouter.get('/api/transaction/get/:id', TransactionController.get);
 transactionRouter.get('/api/transaction/getAll', TransactionController.getAll);
+transactionRouter.delete('/api/transaction/delete/:id', TransactionController.delete);
+
+

@@ -20,3 +20,6 @@ studentStatusRouter.get(
   '/api/studentStatus/getAll',
   StudentStatusController.getAll,
 );
+studentStatusRouter.delete('/api/studentStatus/delete/:id', StudentStatusController.delete);
+
+

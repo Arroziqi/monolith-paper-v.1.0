@@ -79,19 +79,26 @@ export class UserService {
       req,
     );
 
-    if (validRequest.username) {
-      user.username = validRequest.username;
+    const existingData = await dbClient.user.findFirst({
+      where: { id: validRequest.id },
+    });
+    if (!existingData) {
+      throw new BadRequest('user not found');
     }
 
+    const updateData: any = {};
+    if (validRequest.username) {
+      updateData.username = validRequest.username;
+    }
     if (validRequest.password) {
-      user.password = await hashPassword(validRequest.password);
+      updateData.password = await hashPassword(validRequest.password);
     }
 
     const result = await dbClient.user.update({
       where: {
-        email: user.email,
+        id: validRequest.id,
       },
-      data: user,
+      data: updateData,
     });
 
     return toUserResponse(result);
@@ -112,6 +119,16 @@ export class UserService {
 
   static async get(user: User): Promise<UserResponse> {
     return toUserResponse(user);
+  }
+
+  static async getById(id: number): Promise<UserResponse> {
+    const data = await dbClient.user.findFirst({
+      where: { id },
+    });
+    if (!data) {
+      throw new BadRequest('user not found');
+    }
+    return toUserResponse(data);
   }
 
   static async getAll(): Promise<UserResponse[]> {
@@ -145,6 +162,19 @@ export class UserService {
       data: { ...validRequest, createdBy: admin.id },
     });
 
+    return toUserResponse(data);
+  }
+
+  static async delete(id: number): Promise<UserResponse> {
+    const existingData = await dbClient.user.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('user not found');
+    }
+    const data = await dbClient.user.delete({
+      where: { id },
+    });
     return toUserResponse(data);
   }
 }

@@ -68,4 +68,18 @@ export class StudentController {
       next(e);
     }
   }
+
+  static async delete(
+    req: AdminRequest,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> {
+    try {
+      const id: number = Number(req.params.id);
+      const response: StudentResponse = await StudentService.delete(req.admin!, id);
+      res.status(200).json({ data: response });
+    } catch (e) {
+      next(e);
+    }
+  }
 }

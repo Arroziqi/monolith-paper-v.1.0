@@ -100,4 +100,20 @@ export class ComponentService {
       (item: Component): ComponentResponse => toComponentResponse(item),
     );
   }
+
+  static async delete(
+    admin: Admin,
+    id: number,
+  ): Promise<ComponentResponse> {
+    const existingData = await dbClient.component.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.component.delete({
+      where: { id },
+    });
+    return toComponentResponse(data);
+  }
 }

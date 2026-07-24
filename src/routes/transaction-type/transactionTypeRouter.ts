@@ -20,3 +20,6 @@ transactionTypeRouter.get(
   '/api/transactionType/getAll',
   TransactionTypeController.getAll,
 );
+transactionTypeRouter.delete('/api/transactionType/delete/:id', TransactionTypeController.delete);
+
+

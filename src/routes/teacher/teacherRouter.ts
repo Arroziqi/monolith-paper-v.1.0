@@ -6,5 +6,7 @@ export const teacherRouter: Router = express.Router();
 teacherRouter.use(adminMiddleware);
 teacherRouter.post('/api/teacher/create', TeacherController.create);
 teacherRouter.patch('/api/teacher/update', TeacherController.update);
-teacherRouter.get('/api/teacher/get/:teacherId', TeacherController.get);
+teacherRouter.get('/api/teacher/get/:id', TeacherController.get);
 teacherRouter.get('/api/teacher/getAll', TeacherController.getAll);
+teacherRouter.delete('/api/teacher/delete/:id', TeacherController.delete);
+

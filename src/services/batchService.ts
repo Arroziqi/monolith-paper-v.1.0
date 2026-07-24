@@ -79,4 +79,17 @@ export class BatchService {
 
     return data.map((item: Batch): BatchResponse => toBatchResponse(item));
   }
+
+  static async delete(admin: Admin, id: number): Promise<BatchResponse> {
+    const existingData = await dbClient.batch.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.batch.delete({
+      where: { id },
+    });
+    return toBatchResponse(data);
+  }
 }

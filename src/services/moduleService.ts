@@ -97,4 +97,17 @@ export class ModuleService {
 
     return data.map((item: Module): ModuleResponse => toModuleResponse(item));
   }
+
+  static async delete(admin: Admin, id: number): Promise<ModuleResponse> {
+    const existingData = await dbClient.module.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.module.delete({
+      where: { id },
+    });
+    return toModuleResponse(data);
+  }
 }

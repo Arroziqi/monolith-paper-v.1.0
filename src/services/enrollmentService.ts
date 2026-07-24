@@ -100,4 +100,20 @@ export class EnrollmentService {
       (item: Enrollment): EnrollmentResponse => toEnrollmentResponse(item),
     );
   }
+
+  static async delete(
+    admin: Admin,
+    id: number,
+  ): Promise<EnrollmentResponse> {
+    const existingData = await dbClient.enrollment.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.enrollment.delete({
+      where: { id },
+    });
+    return toEnrollmentResponse(data);
+  }
 }

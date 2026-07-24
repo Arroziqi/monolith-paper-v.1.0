@@ -82,4 +82,20 @@ export class TransactionTypeService {
         toTransactionTypeResponse(item),
     );
   }
+
+  static async delete(
+    admin: Admin,
+    id: number,
+  ): Promise<TransactionTypeResponse> {
+    const existingData = await dbClient.transactionType.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.transactionType.delete({
+      where: { id },
+    });
+    return toTransactionTypeResponse(data);
+  }
 }

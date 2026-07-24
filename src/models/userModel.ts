@@ -19,6 +19,7 @@ export type LoginUserRequest = {
 };
 
 export type UpdateUserRequest = {
+  id: number;
   username: string;
   password: string;
 };

@@ -8,3 +8,6 @@ scheduleRouter.post('/api/schedule/create', ScheduleController.create);
 scheduleRouter.patch('/api/schedule/update', ScheduleController.update);
 scheduleRouter.get('/api/schedule/get/:id', ScheduleController.get);
 scheduleRouter.get('/api/schedule/getAll', ScheduleController.getAll);
+scheduleRouter.delete('/api/schedule/delete/:id', ScheduleController.delete);
+
+

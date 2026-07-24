@@ -32,7 +32,8 @@ export class UserController {
     next: NextFunction,
   ): Promise<void> {
     try {
-      const response: UserResponse = await UserService.get(req.user!);
+      const id: number = Number(req.params.id);
+      const response: UserResponse = await UserService.getById(id);
       res.status(200).json({ data: response });
     } catch (e) {
       next(e);
@@ -63,6 +64,20 @@ export class UserController {
         req.admin!,
         request,
       );
+      res.status(200).json({ data: response });
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async delete(
+    req: AdminRequest,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> {
+    try {
+      const id: number = Number(req.params.id);
+      const response: UserResponse = await UserService.delete(id);
       res.status(200).json({ data: response });
     } catch (e) {
       next(e);

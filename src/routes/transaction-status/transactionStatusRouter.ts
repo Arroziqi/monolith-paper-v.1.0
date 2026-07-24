@@ -20,3 +20,6 @@ transactionStatusRouter.get(
   '/api/transactionStatus/getAll',
   TransactionStatusController.getAll,
 );
+transactionStatusRouter.delete('/api/transactionStatus/delete/:id', TransactionStatusController.delete);
+
+

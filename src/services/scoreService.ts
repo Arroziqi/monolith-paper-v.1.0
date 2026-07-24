@@ -99,4 +99,17 @@ export class ScoreService {
 
     return data.map((item: Score): ScoreResponse => toScoreResponse(item));
   }
+
+  static async delete(admin: Admin, id: number): Promise<ScoreResponse> {
+    const existingData = await dbClient.score.findFirst({
+      where: { id },
+    });
+    if (!existingData) {
+      throw new BadRequest('data does not exist');
+    }
+    const data = await dbClient.score.delete({
+      where: { id },
+    });
+    return toScoreResponse(data);
+  }
 }
